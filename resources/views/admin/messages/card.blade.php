@@ -19,6 +19,9 @@
     <p class="message-preview">{{ $message->message }}</p>
     <div class="message-card-footer">
         <time datetime="{{ $message->created_at->toIso8601String() }}">{{ $message->created_at->format('d M Y, H:i') }}</time>
-        <a class="button" href="{{ route('admin.messages.show', $message) }}" aria-label="Baca pesan dari {{ $message->name }}">Baca pesan ↗</a>
+        <div class="actions">
+            <a class="button" href="{{ route('admin.messages.show', $message) }}" aria-label="Baca pesan dari {{ $message->name }}">Baca pesan ↗</a>
+            <x-delete-button :action="route('admin.messages.destroy', $message)" />
+        </div>
     </div>
 </article>
