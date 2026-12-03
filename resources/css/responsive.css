@@ -1,0 +1,144 @@
+/* Keep shared overrides last so page-specific rules retain their existing cascade. */
+
+@media (max-width: 800px) {
+    .page-shell {
+        padding: 0 30px;
+    }
+    .hero {
+        gap: 35px;
+        grid-template-columns: minmax(0, 1fr) 190px;
+    }
+    .portrait img, .portrait-placeholder {
+        height: 250px;
+    }
+    nav {
+        gap: 15px;
+    }
+}
+@media (max-width: 600px) {
+    .experience-heading {
+        flex-direction: column;
+        gap: 6px;
+    }
+    .page-shell {
+        padding: 0 24px;
+    }
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 25px 0 20px;
+    }
+    nav {
+        gap: 22px;
+    }
+    nav a, .nav-button {
+        font-size: 10px;
+    }
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 39px 0 34px;
+    }
+    h1 {
+        max-width: 380px;
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+    .hero-role {
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+    .bio {
+        font-size: 12px;
+    }
+    .hero .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+    .portrait {
+        max-width: 100%;
+    }
+    .portrait-placeholder {
+        height: 155px;
+        padding: 18px 22px;
+        flex-direction: row;
+        align-items: center;
+    }
+    .portrait-initials {
+        font-size: 75px;
+        letter-spacing: -7px;
+    }
+    .portrait-caption {
+        max-width: 90px;
+        font-size: 7px;
+    }
+    .portrait img {
+        height: 280px;
+        object-position: center 35%;
+    }
+    figcaption {
+        font-size: 8px;
+    }
+    .section {
+        padding: 32px 0 36px;
+    }
+    h2 {
+        font-size: 23px;
+    }
+    .section-heading {
+        margin-bottom: 23px;
+    }
+    .list-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 18px 0;
+    }
+    .list-row .row-title {
+        flex-direction: row;
+        align-items: baseline;
+    }
+    .profile-list > div {
+        grid-template-columns: 92px 1fr;
+        gap: 17px;
+    }
+    dd {
+        font-size: 12px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .site-footer {
+        font-size: 8px;
+    }
+    .footer-divider {
+        margin: 0 4px;
+    }
+    .login-section {
+        padding: 42px 0 60px;
+    }
+    .message-card .row-title {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .message-card h3 span {
+        display: block;
+        margin-left: 0;
+        overflow-wrap: anywhere;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chaos-emoji {
+        left: var(--rest-x) !important;
+        top: var(--rest-y) !important;
+        font-size: 24px;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

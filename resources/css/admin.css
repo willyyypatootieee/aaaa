@@ -1,0 +1,167 @@
+.login-section {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 65px 0 80px;
+    border: 0;
+}
+
+.login-section h2 {
+    font-size: 32px;
+}
+
+.login-section .section-intro {
+    margin: 22px 0 32px;
+}
+
+.dashboard-intro {
+    border-top: 0;
+    padding-top: 46px;
+}
+
+.dashboard-intro > p {
+    max-width: 650px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 23px;
+}
+
+.admin-list {
+    border-top: 1px solid var(--line);
+}
+
+.admin-card {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-card h3 {
+    font-size: 13px;
+}
+
+.admin-card h3 span {
+    margin-left: 5px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.admin-card p {
+    max-width: 700px;
+    font-size: 12px;
+    color: #656a61;
+    margin: 8px 0;
+}
+
+.admin-card small {
+    display: block;
+    font-size: 10px;
+    color: #8a9083;
+    margin-bottom: 13px;
+}
+
+.admin-card .button {
+    padding: 6px 13px;
+    min-height: 34px;
+    font-size: 10px;
+}
+
+.add-button {
+    margin-bottom: 18px;
+}
+
+.unread-badge {
+    font-size: 9px;
+    color: var(--accent);
+    background: #e5ebdf;
+    padding: 2px 9px;
+    border-radius: 2px;
+}
+
+.message-card {
+    margin-bottom: 16px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fffefa;
+}
+
+.message-card-unread {
+    border-left: 4px solid var(--accent);
+}
+
+.message-card-header,
+.message-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.message-sender {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.message-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e5ebdf;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.message-sender-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.message-email,
+.message-read-status,
+.message-card-footer time {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.message-card .message-subject {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.message-subject a {
+    text-decoration-color: var(--line);
+}
+
+.message-card .message-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    margin: 10px 0 20px;
+}
+
+.message-card-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.message-card small {
+    margin-bottom: 0;
+}
+
+.message-body {
+    padding: 26px;
+    margin: 25px 0;
+    border: 1px solid var(--line);
+    background: #fffefa;
+}

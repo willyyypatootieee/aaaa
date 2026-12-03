@@ -1,13 +1,24 @@
-<article class="admin-card message-card">
-    <div class="row-title">
-        <h3>
-            <a href="{{ route('admin.messages.show', $message) }}">#{{ $message->id }} — {{ $message->name }}</a>
-            <span>{{ $message->email }}</span>
-        </h3>
+<article class="admin-card message-card {{ $message->read_at === null ? 'message-card-unread' : '' }}">
+    <header class="message-card-header">
+        <div class="message-sender">
+            <span class="message-avatar" aria-hidden="true">{{ mb_substr($message->name, 0, 1) }}</span>
+            <div class="message-sender-details">
+                <h3>{{ $message->name }}</h3>
+                <span class="message-email">{{ $message->email }}</span>
+            </div>
+        </div>
         @if($message->read_at === null)
             <span class="unread-badge">Baru</span>
+        @else
+            <span class="message-read-status">Sudah dibaca</span>
         @endif
+    </header>
+    <h3 class="message-subject">
+        <a href="{{ route('admin.messages.show', $message) }}">{{ $message->subject }}</a>
+    </h3>
+    <p class="message-preview">{{ $message->message }}</p>
+    <div class="message-card-footer">
+        <time datetime="{{ $message->created_at->toIso8601String() }}">{{ $message->created_at->format('d M Y, H:i') }}</time>
+        <a class="button" href="{{ route('admin.messages.show', $message) }}" aria-label="Baca pesan dari {{ $message->name }}">Baca pesan ↗</a>
     </div>
-    <p><strong>Subjek:</strong> {{ $message->subject }}</p>
-    <small>Dibuat: {{ $message->created_at->format('d M Y, H:i') }}</small>
 </article>

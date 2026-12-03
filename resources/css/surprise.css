@@ -1,0 +1,134 @@
+.surprise-message {
+    min-height: 18px;
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 12px;
+}
+
+.surprise-chaos {
+    background: linear-gradient(135deg, #ffe7ee, #fff5b8, #d1ffdd, #d9e8ff, #f3daff);
+    background-size: 300% 300%;
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+    animation: chaos-rainbow 8s ease-in-out infinite alternate;
+}
+
+.surprise-chaos .page-shell {
+    border-inline: 5px dashed #e54eae;
+}
+
+.surprise-chaos h1, .surprise-chaos h2 {
+    color: #b322ba;
+    text-shadow: 3px 3px #ffdf00, -2px -2px #70ecff;
+}
+
+.surprise-chaos h1 {
+    animation: chaos-wobble 2.5s ease-in-out infinite;
+}
+
+.surprise-chaos .section-heading h2 {
+    display: inline-block;
+    animation: chaos-spin 7s linear infinite;
+}
+
+.surprise-chaos .eyebrow {
+    color: #94179b;
+    letter-spacing: 3px;
+}
+
+.surprise-chaos .portrait {
+    animation: chaos-wobble 1.8s ease-in-out infinite reverse;
+}
+
+.surprise-chaos .portrait-placeholder {
+    background: repeating-linear-gradient(45deg, #fff5b8 0 15px, #eac5ff 15px 30px);
+    border: 4px dotted #9b28a6;
+}
+
+.surprise-chaos .button {
+    background: #fff500;
+    color: #7a087b;
+    border: 3px outset #ff5ec8;
+    border-radius: 18px 2px 18px 2px;
+}
+
+.surprise-chaos [data-surprise] {
+    position: relative;
+    z-index: 102;
+    background: #fff;
+    color: #751b70;
+    padding: 12px;
+    border: 3px dashed #b322ba;
+}
+
+.surprise-chaos .surprise-message {
+    color: #751b70;
+    background: #fff5d8;
+    padding: 10px;
+}
+
+.chaos-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+.chaos-banner {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    width: max-content;
+    max-width: 90vw;
+    padding: 12px 20px;
+    border: 4px dashed #a300a3;
+    background: #fff500;
+    color: #640064;
+    font: 700 clamp(16px, 3vw, 30px)/1.5 'Comic Sans MS', 'Comic Sans', cursive;
+    text-align: center;
+    transform: translateX(-50%) rotate(-4deg);
+    box-shadow: 7px 7px 0 #fa67c9;
+}
+
+.chaos-emoji {
+    position: absolute;
+    font-size: var(--emoji-size);
+    line-height: 1;
+    animation: chaos-burst 3s cubic-bezier(.12,.65,.35,1) both;
+}
+
+@keyframes chaos-rainbow {
+    to {
+        background-position: 100% 100%;
+    }
+}
+@keyframes chaos-wobble {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+}
+@keyframes chaos-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes chaos-burst {
+    0% {
+        transform: translate(-50%, -50%) scale(.2);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--emoji-turn));
+        opacity: 0;
+    }
+}

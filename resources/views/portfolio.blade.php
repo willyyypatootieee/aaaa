@@ -122,11 +122,30 @@
             </div>
             <x-field name="subject" label="Subjek" placeholder="Tentang apa nih?" required maxlength="150" />
             <x-field name="message" label="Pesan" type="textarea" placeholder="Ceritakan idemu…" required maxlength="5000" />
+            <p class="public-senders-note">Isi pesan akan tampil secara publik sebagai pengunjung anonim. Nama, email, dan subjek tidak ditampilkan. Jangan sertakan informasi pribadi dalam pesan.</p>
             <div class="honeypot" aria-hidden="true">
                 <label for="website">Website</label>
                 <input id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
             <button class="button button-primary" type="submit">Kirim pesan <span aria-hidden="true">↗</span></button>
         </form>
+        <div class="public-senders" aria-labelledby="public-senders-title">
+            <h3 id="public-senders-title">Pengirim terbaru</h3>
+            <p class="public-senders-note">Pesan terbaru dari pengunjung. Nama, email, dan subjek tidak ditampilkan.</p>
+            <div class="sender-grid">
+                @forelse($recentSenders as $sender)
+                    <article class="sender-card">
+                        <span class="sender-avatar" aria-hidden="true">?</span>
+                        <div>
+                            <h3>Pengunjung anonim</h3>
+                            <p class="preserve-lines">{{ $sender->message }}</p>
+                            <time datetime="{{ $sender->created_at->format('Y-m-d') }}">{{ $sender->created_at->format('d M Y') }}</time>
+                        </div>
+                    </article>
+                @empty
+                    <p class="empty-state">Belum ada pesan. Jadilah pengirim pertama.</p>
+                @endforelse
+            </div>
+        </div>
     </section>
 </x-layout>

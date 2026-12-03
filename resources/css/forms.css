@@ -1,0 +1,71 @@
+.contact-form {
+    max-width: 680px;
+}
+
+.field {
+    margin-bottom: 23px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+label > span {
+    color: var(--muted);
+}
+
+input, textarea, select {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #ccd0c5;
+    border-radius: 3px;
+    padding: 12px 14px;
+    color: var(--ink);
+    background: #fffefa;
+    font-size: 12px;
+    transition: border-color .15s;
+}
+
+input:hover, textarea:hover, select:hover {
+    border-color: #8c9785;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #999e94;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+input[aria-invalid], textarea[aria-invalid] {
+    border-color: var(--danger);
+}
+
+.field-error {
+    font-size: 11px;
+    color: var(--danger);
+    margin: 6px 0 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+}
+
+.form-section {
+    max-width: 670px;
+    border: 0;
+    padding-top: 48px;
+    padding-bottom: 64px;
+}

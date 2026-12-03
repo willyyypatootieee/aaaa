@@ -17,6 +17,31 @@ class PortfolioTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_public_sender_cards_show_escaped_messages_without_sender_identity(): void
+    {
+        $message = ContactMessage::factory()->create([
+            'name' => 'Private Sender Identity',
+            'email' => 'private-sender@example.test',
+            'subject' => 'Confidential project subject',
+            'message' => '<script>alert("hello")</script> Public message content',
+        ]);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Pengunjung anonim')
+            ->assertSee($message->created_at->format('d M Y'))
+            ->assertDontSee($message->name)
+            ->assertDontSee($message->email)
+            ->assertDontSee($message->subject)
+            ->assertSee($message->message)
+            ->assertDontSee($message->message, false);
+    }
+
+    public function test_public_sender_list_shows_an_empty_state_without_messages(): void
+    {
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Belum ada pesan. Jadilah pengirim pertama.');
+    }
+
     public function test_skill_seeder_runs_independently_without_duplicates(): void
     {
         $this->seed(SkillSeeder::class);
