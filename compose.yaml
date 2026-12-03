@@ -1,0 +1,38 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mvcmigrations-vercel
+    restart: unless-stopped
+    env_file:
+      - ${HOME}/.config/mvcmigrations/local.env
+    environment:
+      PORT: "80"
+      SESSION_SECURE_COOKIE: "false"
+      TRUST_PROXY_HEADERS: "false"
+      PROFILE_PHOTO_ROOT: /app/storage/app/profile-photos
+    ports:
+      - "127.0.0.1:${APP_PORT:-8081}:80"
+    volumes:
+      - app-storage:/app/storage/app
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    env_file:
+      - ${HOME}/.config/mvcmigrations/local.env
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  app-storage:
+  database-data:
