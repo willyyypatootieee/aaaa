@@ -1,0 +1,28 @@
+html::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 200;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+    pointer-events: none;
+}
+
+html.is-navigating::before {
+    transform: scaleX(.85);
+}
+
+.is-navigating {
+    cursor: progress;
+}
+
+.is-navigating main {
+    opacity: .65;
+}
+
+main {
+    transition: opacity 150ms ease;
+}

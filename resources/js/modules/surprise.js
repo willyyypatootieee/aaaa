@@ -85,9 +85,16 @@ export function initSurprise() {
         resetTimer = window.setTimeout(stop, RESET_DELAY);
     });
 
+    const controller = new AbortController();
+
+    document.addEventListener('page:before-replace', () => {
+        stop();
+        controller.abort();
+    }, { once: true });
+
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && active) {
             stop();
         }
-    });
+    }, { signal: controller.signal });
 }
