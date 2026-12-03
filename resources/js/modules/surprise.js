@@ -40,6 +40,23 @@ function createOverlay(button, reducedMotion) {
         overlay.append(createEmoji(index, count, originX, originY));
     }
 
+    if (!reducedMotion) {
+        for (let index = 0; index < 16; index++) {
+            const bouncer = document.createElement('span');
+            const emoji = document.createElement('span');
+
+            bouncer.className = 'chaos-bouncer';
+            bouncer.style.setProperty('--rest-x', `${8 + (index % 4) * 24}vw`);
+            bouncer.style.setProperty('--rest-y', `${15 + Math.floor(index / 4) * 19}vh`);
+            bouncer.style.setProperty('--emoji-size', `${30 + Math.random() * 24}px`);
+            bouncer.style.setProperty('--bounce-duration', `${1 + Math.random()}s`);
+            bouncer.style.setProperty('--bounce-delay', `${-Math.random()}s`);
+            emoji.textContent = EMOJI[index % EMOJI.length];
+            bouncer.append(emoji);
+            overlay.append(bouncer);
+        }
+    }
+
     return overlay;
 }
 

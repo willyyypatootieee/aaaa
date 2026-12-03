@@ -6,10 +6,24 @@
 }
 
 .surprise-chaos {
-    background: linear-gradient(135deg, #ffe7ee, #fff5b8, #d1ffdd, #d9e8ff, #f3daff);
-    background-size: 300% 300%;
+    isolation: isolate;
+    background: #ffd166;
     font-family: 'Comic Sans MS', 'Comic Sans', cursive;
-    animation: chaos-rainbow 8s ease-in-out infinite alternate;
+}
+
+.surprise-chaos::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 160vmax;
+    height: 160vmax;
+    z-index: -1;
+    pointer-events: none;
+    background: conic-gradient(#ff497c, #ffb638, #e8ff45, #48ee89, #40dcff, #7274ff, #ed58ff, #ff497c);
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: chaos-rgb-spin 2s linear infinite;
+    will-change: transform;
 }
 
 .surprise-chaos .page-shell {
@@ -98,9 +112,45 @@
     animation: chaos-burst 3s cubic-bezier(.12,.65,.35,1) both;
 }
 
-@keyframes chaos-rainbow {
+.chaos-bouncer {
+    position: absolute;
+    left: var(--rest-x);
+    top: var(--rest-y);
+    font-size: var(--emoji-size);
+    line-height: 1;
+    animation: chaos-drift var(--bounce-duration) ease-in-out infinite alternate;
+}
+
+.chaos-bouncer > span {
+    display: block;
+    animation: chaos-bounce .7s ease-in infinite alternate;
+    animation-delay: var(--bounce-delay);
+}
+
+@keyframes chaos-drift {
+    from {
+        transform: translateX(-24px) rotate(-15deg);
+    }
     to {
-        background-position: 100% 100%;
+        transform: translateX(24px) rotate(15deg);
+    }
+}
+
+@keyframes chaos-bounce {
+    0% {
+        transform: translateY(-45px) scale(.9, 1.1);
+    }
+    85% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(12px) scale(1.2, .8);
+    }
+}
+
+@keyframes chaos-rgb-spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
     }
 }
 @keyframes chaos-wobble {
